@@ -2,7 +2,7 @@
 # Static build of the application, served by an unprivileged nginx.
 # Base images are pinned by digest; Dependabot (docker ecosystem) updates them.
 
-FROM --platform=$BUILDPLATFORM node:22.22.3-alpine3.23@sha256:968df39aedcea65eeb078fb336ed7191baf48f972b4479711397108be0966920 AS build
+FROM --platform=$BUILDPLATFORM node:26.14.0-alpine3.23@sha256:b8c56f4bf34a261b6f580d6b0bc56cee3bd0271208a8457935d47d5778b411cc AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
